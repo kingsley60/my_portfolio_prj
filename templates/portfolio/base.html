@@ -1,0 +1,37 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Portfolio{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'portfolio/css/style.css' %}">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <div class="progress"></div>
+
+  <nav class="nav" aria-label="Main">
+    <a class="nav-logo" href="{% url 'home' %}" aria-label="Home">✦</a>
+    <ul class="nav-links">
+      <span class="nav-blob"></span>
+      <li><a href="{% url 'home' %}#about">About</a></li>
+      <li><a href="{% url 'home' %}#skills">Skills</a></li>
+      <li><a href="{% url 'home' %}#projects">Projects</a></li>
+      <li><a href="{% url 'home' %}#experience">Experience</a></li>
+      <li><a href="{% url 'home' %}#contact">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+  </nav>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">© {% now "Y" %} · Built with Django</footer>
+
+  <script src="{% static 'portfolio/js/main.js' %}" defer></script>
+</body>
+</html>

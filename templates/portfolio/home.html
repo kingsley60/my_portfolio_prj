@@ -1,0 +1,119 @@
+{% extends "portfolio/base.html" %}
+{% block title %}{{ profile.full_name }} | Portfolio{% endblock %}
+
+{% block content %}
+<section class="hero" id="top">
+  <div class="hero-text">
+    <span class="hello"><span class="wave">👋</span> Hello, I'm</span>
+    <h1 class="name"><span class="grad-text">{{ profile.full_name }}</span></h1>
+    <p class="headline">{{ profile.headline }}</p>
+    <div class="btns">
+      <a class="btn btn-primary" href="#projects">View my work</a>
+      {% if profile.resume %}<a class="btn btn-ghost" href="{{ profile.resume.url }}" target="_blank" rel="noopener">Resume</a>{% endif %}
+    </div>
+  </div>
+  <div class="hero-art">
+    {% if profile.photo %}
+      <img src="{{ profile.photo.url }}" alt="{{ profile.full_name }}">
+    {% else %}
+      <div class="no-photo">{{ profile.full_name|slice:":1" }}</div>
+    {% endif %}
+    <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <span class="eyebrow">About me</span>
+  <h2 class="section-title">Who I am</h2>
+  <div class="card about reveal">
+    {{ profile.bio|linebreaks }}
+    <div class="socials">
+      {% if profile.github_url %}<a class="social" href="{{ profile.github_url }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+      {% if profile.linkedin_url %}<a class="social" href="{{ profile.linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+      {% if profile.email %}<a class="social" href="mailto:{{ profile.email }}">Email</a>{% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <span class="eyebrow">What I use</span>
+  <h2 class="section-title">Skills</h2>
+  {% regroup skills by get_category_display as skill_groups %}
+  <div class="skill-grid">
+    {% for group in skill_groups %}
+      <div class="skill-card reveal" style="--d:{{ forloop.counter0 }}">
+        <h3>{{ group.grouper }}</h3>
+        {% for skill in group.list %}
+          <div class="skill">
+            <div class="skill-top"><span>{{ skill.name }}</span><span>{{ skill.proficiency }}%</span></div>
+            <div class="bar"><i style="--w:{{ skill.proficiency }}%"></i></div>
+          </div>
+        {% endfor %}
+      </div>
+    {% empty %}
+      <p class="empty">Skills coming soon.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <span class="eyebrow">What I've built</span>
+  <h2 class="section-title">Projects</h2>
+  <div class="project-grid">
+    {% for project in projects %}
+      <article class="project reveal" style="--d:{{ forloop.counter0 }}">
+        <a class="project-img" href="{% url 'project_detail' project.slug %}">
+          {% if project.image %}
+            <img src="{{ project.image.url }}" alt="{{ project.title }}" loading="lazy">
+          {% else %}
+            <div class="ph">{{ project.title|slice:":1" }}</div>
+          {% endif %}
+        </a>
+        <div class="project-body">
+          <h3><a href="{% url 'project_detail' project.slug %}">{{ project.title }}</a></h3>
+          <p>{{ project.summary }}</p>
+          <div class="chips">
+            {% for s in project.tech_stack.all %}<span class="chip">{{ s.name }}</span>{% endfor %}
+          </div>
+          <div class="project-links">
+            <a href="{% url 'project_detail' project.slug %}">Details</a>
+            {% if project.live_url %}<a href="{{ project.live_url }}" target="_blank" rel="noopener">Live ↗</a>{% endif %}
+            {% if project.repo_url %}<a href="{{ project.repo_url }}" target="_blank" rel="noopener">Code ↗</a>{% endif %}
+          </div>
+        </div>
+      </article>
+    {% empty %}
+      <p class="empty">Projects coming soon.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section" id="experience">
+  <span class="eyebrow">My journey</span>
+  <h2 class="section-title">Experience</h2>
+  <div class="timeline">
+    {% for exp in experiences %}
+      <div class="t-item card reveal" style="--d:{{ forloop.counter0 }}">
+        <span class="t-date">{{ exp.start_date|date:"M Y" }} – {% if exp.end_date %}{{ exp.end_date|date:"M Y" }}{% else %}Present{% endif %}</span>
+        <h3>{{ exp.role }}</h3>
+        <div class="t-org">{{ exp.organization }}</div>
+        {% if exp.description %}<p>{{ exp.description }}</p>{% endif %}
+      </div>
+    {% empty %}
+      <p class="empty">Experience coming soon.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-card reveal">
+    <h2>Let's work together</h2>
+    <p>I'm open to opportunities, collaborations and new challenges. Say hello!</p>
+    <div class="btns">
+      {% if profile.email %}<a class="btn btn-white" href="mailto:{{ profile.email }}">Email me</a>{% endif %}
+      {% if profile.linkedin_url %}<a class="btn btn-outline" href="{{ profile.linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+      {% if profile.github_url %}<a class="btn btn-outline" href="{{ profile.github_url }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

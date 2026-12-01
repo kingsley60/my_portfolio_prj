@@ -1,0 +1,19 @@
+{% extends "portfolio/base.html" %}
+{% block title %}{{ project.title }} | Portfolio{% endblock %}
+
+{% block content %}
+<section class="page">
+  <a class="back" href="{% url 'home' %}#projects">← Back to projects</a>
+  <h1><span class="grad-text">{{ project.title }}</span></h1>
+  <p class="lead">{{ project.summary }}</p>
+  {% if project.image %}<img class="cover" src="{{ project.image.url }}" alt="{{ project.title }}">{% endif %}
+  <div class="chips">
+    {% for s in project.tech_stack.all %}<span class="chip">{{ s.name }}</span>{% endfor %}
+  </div>
+  <div class="body">{{ project.description|linebreaks }}</div>
+  <div class="btns">
+    {% if project.live_url %}<a class="btn btn-primary" href="{{ project.live_url }}" target="_blank" rel="noopener">Live site ↗</a>{% endif %}
+    {% if project.repo_url %}<a class="btn btn-ghost" href="{{ project.repo_url }}" target="_blank" rel="noopener">Source code ↗</a>{% endif %}
+  </div>
+</section>
+{% endblock %}
