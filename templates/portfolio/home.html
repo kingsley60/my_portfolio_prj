@@ -30,7 +30,7 @@
     <div class="socials">
       {% if profile.github_url %}<a class="social" href="{{ profile.github_url }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
       {% if profile.linkedin_url %}<a class="social" href="{{ profile.linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
-      {% if profile.email %}<a class="social" href="mailto:{{ profile.email }}">Email</a>{% endif %}
+      {% if profile.email %}<a class="social" href="#contact">Message me</a>{% endif %}
     </div>
   </div>
 </section>
@@ -106,14 +106,34 @@
 </section>
 
 <section class="contact" id="contact">
-  <div class="contact-card reveal">
-    <h2>Let's work together</h2>
-    <p>I'm open to opportunities, collaborations and new challenges. Say hello!</p>
-    <div class="btns">
-      {% if profile.email %}<a class="btn btn-white" href="mailto:{{ profile.email }}">Email me</a>{% endif %}
-      {% if profile.linkedin_url %}<a class="btn btn-outline" href="{{ profile.linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
-      {% if profile.github_url %}<a class="btn btn-outline" href="{{ profile.github_url }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
-    </div>
+  <div class="cf-wrap reveal">
+    <span class="eyebrow">Contact</span>
+    <h2 class="section-title">Get in touch</h2>
+    <p class="cf-intro">Have a project or an opportunity in mind? Send me a message and I'll reply by email.</p>
+
+    {% for m in messages %}<div class="cf-flash {{ m.tags }}" role="status">{{ m }}</div>{% endfor %}
+
+    <form class="cf-card" method="post" action="{% url 'contact' %}">
+      {% csrf_token %}
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label>Name
+        <input type="text" name="name" required maxlength="100" autocomplete="name">
+      </label>
+      <label>Email
+        <input type="email" name="email" required autocomplete="email">
+      </label>
+      <label>Message
+        <textarea name="message" rows="5" required></textarea>
+      </label>
+      <button class="btn btn-primary" type="submit">Send message</button>
+    </form>
+
+    <p class="cf-alt">
+      Or find me on
+      {% if profile.linkedin_url %}<a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+      {% if profile.linkedin_url and profile.github_url %}·{% endif %}
+      {% if profile.github_url %}<a href="{{ profile.github_url }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+    </p>
   </div>
 </section>
 {% endblock %}
