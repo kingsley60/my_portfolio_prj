@@ -58,7 +58,6 @@ class Experience(models.Model):
     role = models.CharField(max_length=100)
     organization = models.CharField(max_length=100)
     description = models.TextField(blank=True)
-    image = models.ImageField(upload_to="experience/", blank=True)
     start_date = models.DateField()
     end_date = models.DateField(null=True, blank=True)
 
@@ -78,3 +77,18 @@ class ContactMessage(models.Model):
 
     def __str__(self):
         return f"{self.name} - {self.sent_at:%Y-%m-%d}"
+
+
+class ExperienceImage(models.Model):
+    experience = models.ForeignKey(
+        Experience, related_name="images", on_delete=models.CASCADE
+    )
+    image = models.ImageField(upload_to="experience/")
+    caption = models.CharField(max_length=120, blank=True)
+    order = models.PositiveSmallIntegerField(default=0)
+
+    class Meta:
+        ordering = ["order", "id"]
+
+    def __str__(self):
+        return f"{self.experience} - image {self.pk}"

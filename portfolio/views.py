@@ -12,7 +12,7 @@ def home(request):
         "profile": Profile.objects.first(),
         "skills": Skill.objects.all(),
         "projects": Project.objects.filter(is_published=True, featured=True)[:6],
-        "experiences": Experience.objects.all(),
+        "experiences": Experience.objects.prefetch_related("images"),
     }
     return render(request, "portfolio/home.html", context)
 
