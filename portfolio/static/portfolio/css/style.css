@@ -194,3 +194,8 @@ body::after{width:380px;height:380px;background:var(--sky);bottom:-120px;left:-1
 .t-item::after{content:"";display:block;clear:both}
 .t-logo{float:right;width:72px;height:72px;object-fit:cover;border-radius:16px;margin:0 0 10px 16px;box-shadow:var(--shadow)}
 @media (max-width:520px){.t-logo{width:56px;height:56px}}
+
+/* experience picture */
+.t-item::after{content:"";display:block;clear:both}
+.t-logo{float:right;width:72px;height:72px;object-fit:cover;border-radius:16px;margin:0 0 10px 16px;box-shadow:var(--shadow)}
+@media (max-width:520px){.t-logo{width:56px;height:56px}}
