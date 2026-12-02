@@ -4,7 +4,7 @@
 {% block content %}
 <section class="hero" id="top">
   <div class="hero-text">
-    <span class="hello"><span class="wave">👋</span> Hello, I'm</span>
+    <span class="hello"><span class="wave">👋</span> Hello, I am</span>
     <h1 class="name"><span class="grad-text">{{ profile.full_name }}</span></h1>
     <p class="headline">{{ profile.headline }}</p>
     <div class="btns">
@@ -94,6 +94,7 @@
   <div class="timeline">
     {% for exp in experiences %}
       <div class="t-item card reveal" style="--d:{{ forloop.counter0 }}">
+        {% if exp.image %}<img class="t-logo" src="{{ exp.image.url }}" alt="{{ exp.organization }}" loading="lazy">{% endif %}
         <span class="t-date">{{ exp.start_date|date:"M Y" }} – {% if exp.end_date %}{{ exp.end_date|date:"M Y" }}{% else %}Present{% endif %}</span>
         <h3>{{ exp.role }}</h3>
         <div class="t-org">{{ exp.organization }}</div>

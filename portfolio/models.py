@@ -58,6 +58,7 @@ class Experience(models.Model):
     role = models.CharField(max_length=100)
     organization = models.CharField(max_length=100)
     description = models.TextField(blank=True)
+    image = models.ImageField(upload_to="experience/", blank=True)
     start_date = models.DateField()
     end_date = models.DateField(null=True, blank=True)
 
