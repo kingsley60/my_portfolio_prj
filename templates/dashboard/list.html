@@ -1,0 +1,21 @@
+{% extends "dashboard/base.html" %}
+{% block title %}{{ plural }}{% endblock %}
+{% block content %}
+<div class="top">
+  <h1>{{ plural }}</h1>
+  <a class="btn" href="{% url 'dashboard_add' section %}">+ Add {{ label|lower }}</a>
+</div>
+<div class="card list">
+  {% for obj, sub in rows %}
+    <div class="row">
+      <div><strong>{{ obj }}</strong><small>{{ sub }}</small></div>
+      <div class="row-actions">
+        <a href="{% url 'dashboard_edit' section obj.pk %}">Edit</a>
+        <a class="danger" href="{% url 'dashboard_delete' section obj.pk %}">Delete</a>
+      </div>
+    </div>
+  {% empty %}
+    <p class="empty">Nothing here yet. Click “Add {{ label|lower }}” to create the first one.</p>
+  {% endfor %}
+</div>
+{% endblock %}

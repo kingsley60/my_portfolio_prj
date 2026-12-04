@@ -1,0 +1,13 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Delete {{ label|lower }}{% endblock %}
+{% block content %}
+<h1>Delete this {{ label|lower }}?</h1>
+<div class="card">
+  <p>“{{ obj }}” will be removed permanently.</p>
+  <form method="post" class="actions">
+    {% csrf_token %}
+    <button class="btn danger" type="submit">Yes, delete</button>
+    <a class="btn ghost" href="{% url 'dashboard_list' section %}">Cancel</a>
+  </form>
+</div>
+{% endblock %}

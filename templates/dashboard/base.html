@@ -1,0 +1,34 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{% block title %}Dashboard{% endblock %} · Dashboard</title>
+  <link rel="stylesheet" href="{% static 'portfolio/css/dashboard.css' %}?v={% now 'U' %}">
+</head>
+<body>
+  <header class="dh">
+    <a class="dh-brand" href="{% url 'dashboard_home' %}">✦ Dashboard</a>
+    {% if user.is_authenticated %}
+      <nav class="dh-nav" aria-label="Dashboard">
+        <a href="{% url 'dashboard_home' %}" class="{% if active == 'home' %}on{% endif %}">Overview</a>
+        <a href="{% url 'dashboard_profile' %}" class="{% if active == 'profile' %}on{% endif %}">Profile</a>
+        <a href="{% url 'dashboard_list' 'skills' %}" class="{% if active == 'skills' %}on{% endif %}">Skills</a>
+        <a href="{% url 'dashboard_list' 'projects' %}" class="{% if active == 'projects' %}on{% endif %}">Projects</a>
+        <a href="{% url 'dashboard_list' 'experience' %}" class="{% if active == 'experience' %}on{% endif %}">Experience</a>
+        <a href="{% url 'dashboard_messages' %}" class="{% if active == 'messages' %}on{% endif %}">Messages</a>
+      </nav>
+      <div class="dh-right">
+        <a href="{% url 'home' %}" target="_blank" rel="noopener">View site ↗</a>
+        <form method="post" action="{% url 'dashboard_logout' %}">{% csrf_token %}<button type="submit">Log out</button></form>
+      </div>
+    {% endif %}
+  </header>
+
+  <main class="dm">
+    {% for m in messages %}<div class="flash {{ m.tags }}" role="status">{{ m }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

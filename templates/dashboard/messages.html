@@ -1,0 +1,27 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Messages{% endblock %}
+{% block content %}
+<h1>Messages</h1>
+{% for m in items %}
+  <article class="card msg {% if not m.is_read %}unread{% endif %}">
+    <div class="msg-head">
+      <div>
+        <strong>{{ m.name }}</strong>
+        {% if not m.is_read %}<span class="badge">new</span>{% endif %}
+        <small><a href="mailto:{{ m.email }}">{{ m.email }}</a> · {{ m.sent_at|date:"d M Y, H:i" }}</small>
+      </div>
+      <div class="row-actions">
+        <form method="post" action="{% url 'dashboard_message_toggle' m.pk %}">{% csrf_token %}
+          <button class="mini" type="submit">{% if m.is_read %}Mark unread{% else %}Mark read{% endif %}</button>
+        </form>
+        <form method="post" action="{% url 'dashboard_message_delete' m.pk %}">{% csrf_token %}
+          <button class="mini danger" type="submit">Delete</button>
+        </form>
+      </div>
+    </div>
+    <p>{{ m.message|linebreaksbr }}</p>
+  </article>
+{% empty %}
+  <div class="card"><p class="empty">No messages yet.</p></div>
+{% endfor %}
+{% endblock %}

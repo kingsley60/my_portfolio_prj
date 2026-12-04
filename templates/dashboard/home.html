@@ -1,0 +1,40 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+<h1>Overview</h1>
+
+{% if not has_profile %}
+  <div class="flash error">You haven't created your profile yet. <a href="{% url 'dashboard_profile' %}">Create it now</a>.</div>
+{% endif %}
+
+<div class="stats">
+  {% for label, section, count in counts %}
+    <a class="stat" href="{% url 'dashboard_list' section %}"><strong>{{ count }}</strong><span>{{ label }}</span></a>
+  {% endfor %}
+  <a class="stat {% if unread %}hot{% endif %}" href="{% url 'dashboard_messages' %}"><strong>{{ unread }}</strong><span>Unread messages</span></a>
+</div>
+
+<div class="card">
+  <h2>Quick actions</h2>
+  <div class="actions">
+    <a class="btn" href="{% url 'dashboard_add' 'projects' %}">+ Add project</a>
+    <a class="btn ghost" href="{% url 'dashboard_add' 'skills' %}">+ Add skill</a>
+    <a class="btn ghost" href="{% url 'dashboard_add' 'experience' %}">+ Add experience</a>
+    <a class="btn ghost" href="{% url 'dashboard_profile' %}">Edit profile</a>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Latest messages</h2>
+  {% for m in recent %}
+    <div class="row">
+      <div><strong>{{ m.name }}{% if not m.is_read %} <span class="badge">new</span>{% endif %}</strong>
+        <small>{{ m.message|truncatechars:90 }}</small></div>
+      <small>{{ m.sent_at|date:"d M, H:i" }}</small>
+    </div>
+  {% empty %}
+    <p class="empty">No messages yet.</p>
+  {% endfor %}
+  {% if recent %}<p><a href="{% url 'dashboard_messages' %}">See all messages →</a></p>{% endif %}
+</div>
+{% endblock %}
