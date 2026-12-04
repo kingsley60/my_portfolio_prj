@@ -1,14 +1,302 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Portfolio</title>
-  </head>
-  <body>
-    <main>
-      <h1>Portfolio</h1>
-      <p>This site is published through GitHub Pages.</p>
-    </main>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of Onyebuchi Kingsley Okezie, Back-end Developer specialising in Python and Django.">
+  <title>Onyebuchi Kingsley Okezie | Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+
+<body>
+  <div class="progress"></div>
+
+  <nav class="nav" aria-label="Main navigation">
+    <a class="nav-logo" href="#top" aria-label="Home">✦</a>
+
+    <ul class="nav-links">
+      <span class="nav-blob"></span>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+  </nav>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-text">
+        <span class="hello"><span class="wave">👋</span> Hey, I am</span>
+        <h1 class="name"><span class="grad-text">Onyebuchi Kingsley Okezie</span></h1>
+        <p class="headline">Back-end Developer</p>
+
+        <div class="btns">
+          <a class="btn btn-primary" href="#projects">View my work</a>
+          <a class="btn btn-ghost" href="images/resume/resume.pdf" target="_blank" rel="noopener">Resume</a>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <img src="images/profile/profile.png" alt="Onyebuchi Kingsley Okezie">
+        <span class="dot d1"></span>
+        <span class="dot d2"></span>
+        <span class="dot d3"></span>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <span class="eyebrow">About me</span>
+      <h2 class="section-title">Who I am</h2>
+
+      <div class="card about reveal">
+        <p>
+          I am Backend Python Developer with practical experience building
+          web applications, backend systems, and data-driven solutions using
+          Python, Django, and modern web technologies. I enjoy solving
+          real-world problems through software development, with a focus on
+          writing clean, maintainable code and building functional applications.
+        </p>
+
+        <div class="socials">
+          <a class="social" href="https://www.github.com/kingsley60" target="_blank" rel="noopener">GitHub</a>
+          <a class="social" href="https://www.linkedin.com/in/onyebuchi-okezie-58a898143/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="social" href="#contact">Message me</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills">
+      <span class="eyebrow">What I use</span>
+      <h2 class="section-title">Skills</h2>
+
+      <div class="skill-grid">
+        <div class="skill-card reveal" style="--d:0">
+          <h3>Backend</h3>
+
+          <div class="skill">
+            <div class="skill-top"><span>Python</span><span>90%</span></div>
+            <div class="bar"><i style="--w:90%"></i></div>
+          </div>
+
+          <div class="skill">
+            <div class="skill-top"><span>PostgreSQL</span><span>90%</span></div>
+            <div class="bar"><i style="--w:90%"></i></div>
+          </div>
+
+          <div class="skill">
+            <div class="skill-top"><span>Git and GitHub</span><span>90%</span></div>
+            <div class="bar"><i style="--w:90%"></i></div>
+          </div>
+
+          <div class="skill">
+            <div class="skill-top"><span>REST API</span><span>70%</span></div>
+            <div class="bar"><i style="--w:70%"></i></div>
+          </div>
+        </div>
+
+        <div class="skill-card reveal" style="--d:1">
+          <h3>Data</h3>
+
+          <div class="skill">
+            <div class="skill-top"><span>Data Processing</span><span>90%</span></div>
+            <div class="bar"><i style="--w:90%"></i></div>
+          </div>
+
+          <div class="skill">
+            <div class="skill-top"><span>Data Analysis</span><span>90%</span></div>
+            <div class="bar"><i style="--w:90%"></i></div>
+          </div>
+        </div>
+
+        <div class="skill-card reveal" style="--d:2">
+          <h3>Tools</h3>
+
+          <div class="skill">
+            <div class="skill-top"><span>Django Framework</span><span>90%</span></div>
+            <div class="bar"><i style="--w:90%"></i></div>
+          </div>
+
+          <div class="skill">
+            <div class="skill-top"><span>Database Management</span><span>50%</span></div>
+            <div class="bar"><i style="--w:50%"></i></div>
+          </div>
+        </div>
+
+        <div class="skill-card reveal" style="--d:3">
+          <h3>Other</h3>
+
+          <div class="skill">
+            <div class="skill-top"><span>HTML</span><span>70%</span></div>
+            <div class="bar"><i style="--w:70%"></i></div>
+          </div>
+
+          <div class="skill">
+            <div class="skill-top"><span>CSS</span><span>70%</span></div>
+            <div class="bar"><i style="--w:70%"></i></div>
+          </div>
+
+          <div class="skill">
+            <div class="skill-top"><span>JavaScript</span><span>70%</span></div>
+            <div class="bar"><i style="--w:70%"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <span class="eyebrow">What I have built</span>
+      <h2 class="section-title">Projects</h2>
+
+      <div class="project-grid">
+        <article class="project reveal" style="--d:0">
+          <a class="project-img" href="https://kingsley2026.pythonanywhere.com/" target="_blank" rel="noopener">
+            <img src="images/projects/naija-fuel-finder.png" alt="Naija Fuel Finder application screenshot" loading="lazy">
+          </a>
+
+          <div class="project-body">
+            <h3>Naija Fuel Finder</h3>
+            <p>
+              A fuel station discovery solution designed to help Nigerians
+              locate fuel stations and access useful station information,
+              addressing practical challenges associated with fuel availability.
+            </p>
+
+            <div class="chips">
+              <span class="chip">Python</span>
+              <span class="chip">Git and GitHub</span>
+              <span class="chip">CSS</span>
+              <span class="chip">HTML</span>
+              <span class="chip">Database Management</span>
+              <span class="chip">Data Processing</span>
+              <span class="chip">Django</span>
+            </div>
+
+            <div class="project-links">
+              <a href="https://kingsley2026.pythonanywhere.com/" target="_blank" rel="noopener">Live site ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section" id="experience">
+      <span class="eyebrow">My journey</span>
+      <h2 class="section-title">Experience</h2>
+
+      <div class="timeline">
+        <div class="t-item card reveal" style="--d:0">
+          <span class="t-date">May 2026 – September 2026</span>
+          <h3>Python Programming &amp; Data Analytics Trainee</h3>
+          <div class="t-org">Abia TechRise and LearnFactory Aba</div>
+
+          <p>
+            Participated in a structured technical training programme focused
+            on software development, data analytics and database management.
+            Gained practical exposure to Python programming, object-oriented
+            programming, Pandas, data cleaning, CSV processing, SQL and PostgreSQL.
+          </p>
+
+          <div class="t-gallery">
+            <a href="images/experience/techrise-1.jpg" target="_blank" rel="noopener">
+              <img src="images/experience/techrise-1.jpg" alt="TechRise training photograph" loading="lazy">
+            </a>
+            <a href="images/experience/techrise-2.jpg" target="_blank" rel="noopener">
+              <img src="images/experience/techrise-2.jpg" alt="Professional certification" loading="lazy">
+            </a>
+            <a href="images/experience/techrise-3.jpg" target="_blank" rel="noopener">
+              <img src="images/experience/techrise-3.jpg" alt="Training experience" loading="lazy">
+            </a>
+          </div>
+        </div>
+
+        <div class="t-item card reveal" style="--d:1">
+          <span class="t-date">January 2025 – April 2026</span>
+          <h3>Software Development Fellow</h3>
+          <div class="t-org">Three Million Technical Talent (3MTT) – Airtel NextGen Fellowship</div>
+
+          <p>
+            Participated in the Airtel NextGen Fellowship under the Federal
+            Government's 3MTT initiative. The programme combined foundational
+            digital skills, technical coursework, hands-on coding exercises,
+            applied learning sessions and practical software development projects.
+          </p>
+
+          <p>
+            Learning areas included HTML, CSS, JavaScript, programming
+            fundamentals, backend development, API concepts, debugging,
+            software engineering workflows and collaborative problem-solving.
+          </p>
+
+          <div class="t-gallery">
+            <a href="images/experience/3mtt.jpg" target="_blank" rel="noopener">
+              <img src="images/experience/3mtt.jpg" alt="3MTT Software Development certificate" loading="lazy">
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="cf-wrap reveal">
+        <span class="eyebrow">Contact</span>
+        <h2 class="section-title">Get in touch</h2>
+
+        <p class="cf-intro">
+          Have a project or an opportunity in mind? Send me a message
+          and I'll reply by email.
+        </p>
+
+        <form class="cf-card" action="mailto:okeziekingsley60@gmail.com" method="post" enctype="text/plain">
+          <label>Name
+            <input type="text" name="name" required maxlength="100" autocomplete="name">
+          </label>
+
+          <label>Email
+            <input type="email" name="email" required autocomplete="email">
+          </label>
+
+          <label>Message
+            <textarea name="message" rows="5" required></textarea>
+          </label>
+
+          <button class="btn btn-primary" type="submit">Send message</button>
+        </form>
+
+        <p class="cf-alt">
+          Or email me directly:
+          <a href="mailto:okeziekingsley60@gmail.com">okeziekingsley60@gmail.com</a>
+        </p>
+
+        <p class="cf-alt">
+          Find me on
+          <a href="https://www.linkedin.com/in/onyebuchi-okezie-58a898143/" target="_blank" rel="noopener">LinkedIn</a>
+          ·
+          <a href="https://www.github.com/kingsley60" target="_blank" rel="noopener">GitHub</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    © 2026 · Built with HTML, CSS and JavaScript
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
 </html>
