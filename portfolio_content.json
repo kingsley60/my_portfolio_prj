@@ -1,0 +1,213 @@
+[
+{
+  "model": "portfolio.profile",
+  "pk": 1,
+  "fields": {
+    "full_name": "Onyebuchi Kingsley Okezie",
+    "headline": "Back-end Developer",
+    "bio": "I am Backend Python Developer with practical experience building web applications, backend systems, and data-driven solutions using Python, Django, and modern web technologies. I enjoy solving real-world problems through software development, with a focus on writing clean, maintainable code and building functional applications.",
+    "photo": "profile/kk_xwRMXbI.png",
+    "email": "okeziekingsley60@gmail.com",
+    "github_url": "https://www.github.com/kingsley60",
+    "linkedin_url": "https://www.linkedin.com/in/onyebuchi-okezie-58a898143/",
+    "resume": "resume/Onyebuchi_Kingsley_Okezie_5.pdf"
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 5,
+  "fields": {
+    "name": "Python",
+    "category": "backend",
+    "proficiency": 90,
+    "order": 1
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 6,
+  "fields": {
+    "name": "Django Framework",
+    "category": "tools",
+    "proficiency": 90,
+    "order": 2
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 7,
+  "fields": {
+    "name": "PostgreSQL",
+    "category": "backend",
+    "proficiency": 90,
+    "order": 3
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 8,
+  "fields": {
+    "name": "HTML",
+    "category": "other",
+    "proficiency": 70,
+    "order": 4
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 9,
+  "fields": {
+    "name": "CSS",
+    "category": "other",
+    "proficiency": 70,
+    "order": 0
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 10,
+  "fields": {
+    "name": "JavaScript",
+    "category": "other",
+    "proficiency": 70,
+    "order": 0
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 11,
+  "fields": {
+    "name": "Git and GitHub",
+    "category": "backend",
+    "proficiency": 90,
+    "order": 0
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 12,
+  "fields": {
+    "name": "REST API",
+    "category": "backend",
+    "proficiency": 70,
+    "order": 0
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 13,
+  "fields": {
+    "name": "Database Management",
+    "category": "tools",
+    "proficiency": 50,
+    "order": 0
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 14,
+  "fields": {
+    "name": "Data Processing",
+    "category": "tools",
+    "proficiency": 90,
+    "order": 0
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 15,
+  "fields": {
+    "name": "Data Analysis",
+    "category": "tools",
+    "proficiency": 90,
+    "order": 0
+  }
+},
+{
+  "model": "portfolio.project",
+  "pk": 1,
+  "fields": {
+    "title": "Naija Fuel Finder:",
+    "slug": "naija-fuel-finder",
+    "summary": "fuel finder app for Nigerian drivers",
+    "description": "Developed a fuel station discovery solution designed to help Nigerians locate fuel stations and access useful station information, addressing practical challenges associated with fuel availability.",
+    "image": "projects/Screenshot_2026-12-01_at_8.07.07PM.png",
+    "live_url": "https://kingsley2026.pythonanywhere.com/",
+    "repo_url": "",
+    "featured": true,
+    "is_published": true,
+    "created_at": "2026-12-01T19:10:20.232Z",
+    "tech_stack": [
+      11,
+      5,
+      9,
+      8,
+      13,
+      14,
+      6
+    ]
+  }
+},
+{
+  "model": "portfolio.experience",
+  "pk": 1,
+  "fields": {
+    "role": "Python Programming & Data Analytics Trainee",
+    "organization": "Abia TechRise and LearnFactory Aba",
+    "description": "Focus: Software Development, Data Analytics and Database Management\r\n\r\nParticipated in a structured technical training programme focused on developing practical programming and data management skills. The training provided hands-on exposure to Python programming, object-oriented programming, data manipulation, and relational database management.\r\n\r\nKey Learning Areas & Technical Skills\r\n\r\nPython Programming: Python fundamentals, variables, data types, control flow, functions, and object-oriented programming (OOP).\r\n\r\nData Analysis: Working with Pandas, importing and manipulating CSV datasets, data cleaning, and basic data processing.\r\n\r\nDatabase Management: SQL fundamentals, relational database concepts, PostgreSQL, and database querying.\r\n\r\nData Handling: Reading, organizing, validating, and transforming structured datasets.\r\n\r\nProblem Solving: Applying programming concepts to practical exercises and developing logical approaches to technical problems.\r\n\r\nTechnologies & Tools\r\n\r\nPython\r\n\r\nPandas\r\n\r\nSQL\r\n\r\nPostgreSQL\r\n\r\nCSV Data Processing\r\n\r\nProfessional Development\r\nDeveloped foundational programming and analytical skills, strengthened problem-solving abilities, and gained practical experience working with structured data and relational databases. The training also established a foundation for progressing into backend development and data-driven application development.",
+    "start_date": "2026-05-20",
+    "end_date": "2026-09-30"
+  }
+},
+{
+  "model": "portfolio.experience",
+  "pk": 2,
+  "fields": {
+    "role": "Software Development Fellow",
+    "organization": "Three Million Technical Talent (3MTT) – Airtel NextGen Fellowship and Natiol information technology",
+    "description": "Participated in the Airtel NextGen Fellowship under the Federal Government's 3 Million Technical Talent (3MTT) initiative, an intensive technology learning programme designed to develop practical software engineering capabilities and prepare participants for opportunities in the digital economy.\r\n\r\nThe fellowship provided a structured learning experience combining foundational digital skills, technical coursework, hands-on coding exercises, applied learning sessions, and practical software development projects.\r\n\r\nKey Learning Areas and Technical Exposure\r\n\r\nFrontend Development: Learned the fundamentals of building responsive web interfaces using HTML, CSS, and JavaScript.\r\n\r\nProgramming Fundamentals: Developed an understanding of programming logic, problem-solving, object-oriented programming, and asynchronous programming concepts.\r\n\r\nBackend Development: Gained exposure to server-side programming, backend application architecture, and API development and integration.\r\n\r\nSoftware Engineering: Explored software development workflows, debugging, testing, code quality, and application development principles.\r\n\r\nApplied Technical Learning: Engaged in practical exercises, coding assignments, collaborative learning, and project-based activities.\r\n\r\nProfessional Development: Strengthened digital productivity, career readiness, communication, and collaborative problem-solving skills.\r\n\r\nLearning Platforms and Tools\r\nDarey.io | Compass AI | SkillLadder\r\n\r\nProfessional Development & Impact\r\n\r\nThe fellowship strengthened my technical foundation and practical understanding of the software development lifecycle. It enhanced my ability to approach programming challenges systematically, translate requirements into technical solutions, and develop functional applications.\r\n\r\nThe experience further reinforced my commitment to building reliable, user-focused software solutions and continuously improving my skills as a software developer.",
+    "start_date": "2025-01-15",
+    "end_date": "2026-04-29"
+  }
+},
+{
+  "model": "portfolio.experienceimage",
+  "pk": 1,
+  "fields": {
+    "experience": 1,
+    "image": "experience/IMG-20260808-WA0078_jseeerm.jpg",
+    "caption": "",
+    "order": 0
+  }
+},
+{
+  "model": "portfolio.experienceimage",
+  "pk": 2,
+  "fields": {
+    "experience": 1,
+    "image": "experience/professional_certifications_7_2_bMCRhEb.jpg",
+    "caption": "",
+    "order": 0
+  }
+},
+{
+  "model": "portfolio.experienceimage",
+  "pk": 3,
+  "fields": {
+    "experience": 1,
+    "image": "experience/IMG-20260714-WA0008.jpg",
+    "caption": "",
+    "order": 0
+  }
+},
+{
+  "model": "portfolio.experienceimage",
+  "pk": 4,
+  "fields": {
+    "experience": 2,
+    "image": "experience/Onyebuchi_-Okezie_-Software_Development_1_page-0001.jpg",
+    "caption": "",
+    "order": 0
+  }
+}
+]
